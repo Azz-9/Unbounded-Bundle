@@ -5,8 +5,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientBundleTooltip;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -60,7 +60,7 @@ public abstract class ClientBundleTooltipMixin {
 
 	@Unique
 	private int unbounded_bundle$bundleGridSizeX() {
-		return Mth.clamp(this.contents.size(), Config.INSTANCE.minColumns, Config.INSTANCE.maxColumns);
+		return Math.clamp(this.contents.size(), Config.INSTANCE.minColumns, Config.INSTANCE.maxColumns);
 	}
 
 	@Unique
@@ -99,7 +99,7 @@ public abstract class ClientBundleTooltipMixin {
 		int selectedRow = selectedIndex / cols;
 
 		int offset = selectedRow - (visibleRows - 1) / 2;
-		return Mth.clamp(offset, 0, Math.max(0, totalRows - visibleRows));
+		return Math.clamp(offset, 0, Math.max(0, totalRows - visibleRows));
 	}
 
 	@Inject(method = "getWidth", at = @At("HEAD"), cancellable = true)
@@ -178,10 +178,10 @@ public abstract class ClientBundleTooltipMixin {
 
 		int progressY = y + visibleHeightPx + PROGRESSBAR_MARGIN_Y;
 		int fillMax = gridWidth - 2;
-		int fill = Mth.clamp(Mth.mulAndTruncate(weight, fillMax), 0, fillMax);
+		int fill = Math.clamp(Mth.mulAndTruncate(weight, fillMax), 0, fillMax);
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getProgressBarTexture(weight), left + 1, progressY, fill, PROGRESSBAR_HEIGHT);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESSBAR_BORDER_SPRITE, left, progressY, gridWidth, PROGRESSBAR_HEIGHT);
+		graphics.blitSprite(GuiPipeline.TEXTURED, getProgressBarTexture(weight), left + 1, progressY, fill, PROGRESSBAR_HEIGHT);
+		graphics.blitSprite(GuiPipeline.TEXTURED, PROGRESSBAR_BORDER_SPRITE, left, progressY, gridWidth, PROGRESSBAR_HEIGHT);
 
 		Component text = getProgressBarFillText(weight);
 		if (text != null) {
