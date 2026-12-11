@@ -98,6 +98,7 @@ publishMods {
 		file project(":fabric")
 		modLoaders.add("fabric")
 		displayName = "${mod_name} ${mod_version} Fabric"
+		requires("fabric-api")
 		optional("modmenu")
 		optional("cloth-config")
 	}
@@ -117,6 +118,7 @@ publishMods {
 		file project(":fabric")
 		modLoaders.add("fabric")
 		displayName = "${mod_name} ${mod_version} Fabric"
+		requires("fabric-api")
 		optional("modmenu")
 		optional("cloth-config")
 	}
